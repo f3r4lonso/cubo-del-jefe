@@ -1,4 +1,4 @@
-import { createScene } from './scene.js';
+import { createScene } from './scene.js?v=2';
 import { createSession } from './session.js';
 
 if (window.self !== window.top) document.documentElement.classList.add('embedded');

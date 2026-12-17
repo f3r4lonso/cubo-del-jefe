@@ -1,6 +1,7 @@
 import * as THREE from './lib/three.module.min.js';
 
 const TURN_MS = 340;
+const SHORT_TURN_MS = 240;
 const DRAG_PX = 8;
 const VIEW_SPEED = 0.009;
 // Orden de solved(): +X, -X, +Y, -Y, +Z, -Z.
@@ -160,9 +161,10 @@ export function createScene(canvas, onMove) {
 
   function tick(now) {
     const turn = animation;
-    turn.elapsed += now - (turn.last ?? now);
+    // Un fotograma lento no debe saltarse el giro completo.
+    turn.elapsed += Math.min(40, now - (turn.last ?? now));
     turn.last = now;
-    const t = Math.min(1, turn.elapsed / TURN_MS);
+    const t = Math.min(1, turn.elapsed / turn.duration);
     const ease = t * t * (3 - 2 * t);
     pivot.setRotationFromAxisAngle(AXES[turn.axis], ((turn.dir * Math.PI) / 2) * ease);
     render();
@@ -176,12 +178,13 @@ export function createScene(canvas, onMove) {
   async function animate({ axis, layer, dir }) {
     if (disposed || animation) return;
     gesture = null;
-    if (reduced.matches) return;
+    // El giro identifica la capa movida y su sentido, incluso con movimiento reducido.
+    const duration = reduced.matches ? SHORT_TURN_MS : TURN_MS;
     for (const piece of pieces.values()) {
       if (piece.position.getComponent(axis) === layer) pivot.add(piece);
     }
     return new Promise((resolve) => {
-      animation = { axis, dir, elapsed: 0, resolve };
+      animation = { axis, dir, duration, elapsed: 0, resolve };
       if (!document.hidden) animation.frame = requestAnimationFrame(tick);
     });
   }
