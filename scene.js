@@ -1,6 +1,6 @@
 import * as THREE from './lib/three.module.min.js';
 
-const TURN_MS = 160;
+const TURN_MS = 340;
 const DRAG_PX = 8;
 const VIEW_SPEED = 0.009;
 // Orden de solved(): +X, -X, +Y, -Y, +Z, -Z.

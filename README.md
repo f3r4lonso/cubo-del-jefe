@@ -1,4 +1,4 @@
-# El cubo del jefe
+# El cubo del gaspacho
 
 Cubo de Rubik 3×3 interactivo para ratón, pantalla táctil y teclado. Incluye práctica, retos con cronómetro, deshacer y mejor marca en el navegador.
 
