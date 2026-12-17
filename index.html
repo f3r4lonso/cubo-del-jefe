@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El cubo del jefe</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>El cubo del jefe</h1>
+        <dl>
+          <div>
+            <dt>Movimientos</dt>
+            <dd id="moves">0</dd>
+          </div>
+          <div>
+            <dt>Tiempo</dt>
+            <dd id="time">00:00.00</dd>
+          </div>
+          <div>
+            <dt>Mejor marca</dt>
+            <dd id="best">—</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="stage">
+        <canvas aria-label="Cubo de tres por tres" aria-describedby="help"></canvas>
+        <p role="alert" hidden>
+          Necesitas WebGL 2 para ver el cubo. Activa la aceleración gráfica o prueba otro navegador.
+        </p>
+      </div>
+      <footer>
+        <p role="status">Práctica. Pulsa Mezclar para jugar contra el reloj.</p>
+        <div class="controls">
+          <button id="shuffle" disabled>Mezclar</button>
+          <button id="undo" disabled>Deshacer</button>
+          <button id="reset" disabled>Reiniciar</button>
+        </div>
+        <div id="help">
+          <p>Arrastra una pieza para girar su capa o el fondo para cambiar la vista.</p>
+          <p>
+            Caras: <kbd>R L U D F B</kbd> · Centros: <kbd>M E S</kbd> · <kbd>Mayús</kbd> invierte el
+            giro.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

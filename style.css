@@ -1,0 +1,257 @@
+@font-face {
+  font-family: Bungee;
+  src: url('./fonts/bungee-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('./fonts/familjen-grotesk-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #201744;
+  --floor: #33246b;
+  --cream: #fff1d2;
+  --accent: #f7c23c;
+  background: var(--ink);
+  color: var(--cream);
+  font:
+    1rem/1.35 'Familjen Grotesk',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+p,
+dl,
+dd,
+h1 {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(12rem, 1fr) auto;
+  gap: clamp(6px, 1.5vh, 20px);
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(8px, 2vmin, 24px);
+  text-align: center;
+}
+
+header,
+footer {
+  display: grid;
+  gap: 0.65rem;
+  align-content: center;
+  justify-items: center;
+}
+
+header {
+  width: min(100%, 56rem);
+  justify-self: center;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+h1 {
+  font:
+    400 clamp(1.25rem, 3vw, 2rem)/1.2 Bungee,
+    sans-serif;
+  text-shadow: 0 4px var(--floor);
+}
+
+dl,
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 28rem);
+}
+
+dl {
+  justify-self: end;
+}
+.embedded header {
+  grid-template-columns: 1fr;
+}
+.embedded h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.embedded dl {
+  justify-self: center;
+}
+dl div + div {
+  border-left: 2px solid var(--floor);
+}
+dt {
+  font-size: 0.9rem;
+}
+dd {
+  color: var(--accent);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--floor);
+  border: 4px solid #130e2d;
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 5px #201744,
+    0 2px #594795;
+  overflow: hidden;
+}
+
+/* Trama de la moqueta, bajo el lienzo transparente. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #51408b 1px, transparent 1.5px) center / 18px 18px;
+  transform: skewX(-15deg) scaleX(1.5);
+  pointer-events: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+
+[role='alert'] {
+  position: relative;
+  max-width: 32rem;
+  margin: 1rem;
+  padding: 1rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 4px solid #e9472f;
+}
+
+[role='status'],
+kbd {
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+}
+.controls {
+  gap: 0.5rem;
+  padding-bottom: 4px;
+}
+button {
+  min-height: 44px;
+  padding: 0.3rem;
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 0.6rem;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 4px #bc977a;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#shuffle {
+  background: var(--accent);
+  box-shadow: 0 4px #b26824;
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+button:enabled:hover {
+  background: white;
+}
+button:enabled:active,
+button:disabled {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+button:disabled {
+  background: var(--floor);
+  color: var(--cream);
+  cursor: default;
+}
+
+@media (max-width: 44rem) {
+  header {
+    grid-template-columns: 1fr;
+  }
+  dl {
+    justify-self: center;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  main {
+    grid-template-columns: 1fr min(50%, 23rem);
+    grid-template-rows: auto auto;
+  }
+  .stage {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  header {
+    grid-template-columns: 1fr;
+    align-content: end;
+  }
+  footer {
+    align-content: start;
+  }
+  header,
+  footer {
+    gap: 0.35rem;
+  }
+  dt,
+  #help {
+    font-size: 0.875rem;
+  }
+  dd {
+    font-size: 1rem;
+  }
+  .controls {
+    gap: 0.3rem;
+  }
+  button {
+    padding: 0.1rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 16rem) {
+  .embedded footer {
+    line-height: 1.2;
+  }
+  .embedded [role='status'] {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 20rem), (orientation: landscape) and (max-height: 32rem) and (max-width: 38rem) {
+  dt,
+  button {
+    font-size: 0.875rem;
+  }
+  .controls {
+    gap: 0.25rem;
+  }
+}
